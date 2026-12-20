@@ -1,0 +1,214 @@
+# Deep Learning-Based Epileptic Seizure Detection Using EEG Signals
+
+## 1. Introduction
+
+Epilepsy is a neurological disorder characterized by recurrent seizures caused by abnormal electrical activity in the brain. Early and accurate seizure detection is essential for clinical monitoring, patient safety, and improving the quality of life of individuals affected by epilepsy.
+
+Electroencephalography (EEG) is a widely used non-invasive technique for recording the electrical activity of the brain. EEG signals contain valuable information about brain activity and can be analyzed to identify patterns associated with epileptic seizures.
+
+The main objective of this project was to investigate and develop an automated epileptic seizure detection system using EEG signals and deep learning techniques in MATLAB.
+
+This project involved several stages, including dataset preparation, signal loading, preprocessing, feature extraction, neural network development, and model training.
+
+## 2. Project Objectives
+
+The primary objectives of this project were:
+
+- To study EEG signals and their characteristics in normal and epileptic conditions.
+- To work with an EEG dataset containing different categories of brain activity.
+- To develop a MATLAB-based signal-processing pipeline.
+- To implement preprocessing techniques to improve signal quality.
+- To investigate different feature extraction methods in both the time and frequency domains.
+- To explore deep learning architectures for automatic EEG classification.
+- To train and evaluate neural networks for distinguishing between normal and seizure-related EEG signals.
+- To identify technical challenges and improve the reliability of the classification pipeline.
+
+## 3. Dataset Description
+
+The project was based on the Bonn University EEG dataset, which is commonly used in research on epileptic seizure detection.
+
+The dataset consists of five subsets, conventionally labeled A, B, C, D, and E. Each subset contains EEG recordings representing different physiological conditions.
+
+The recordings include:
+
+- Sets A and B: EEG recordings from healthy subjects.
+- Sets C and D: Interictal EEG recordings from individuals with epilepsy.
+- Set E: EEG recordings during epileptic seizure activity.
+
+Each recording contains 4,097 data points and represents approximately 23.6 seconds of EEG activity, with a sampling frequency of approximately 173.61 Hz.
+
+Understanding the structure and characteristics of the dataset was an important part of preparing the data for machine learning and deep learning experiments.
+
+## 4. Development Environment
+
+The project was implemented using MATLAB.
+
+MATLAB was selected because it provides powerful tools for numerical computation, signal processing, data visualization, and deep learning.
+
+The implementation was organized into several functional components to make the workflow modular, understandable, and easier to debug.
+
+## 5. Data Loading and Organization
+
+The first implementation stage involved locating and loading EEG recordings from the dataset directory.
+
+A dedicated MATLAB function, `loadEEG`, was used to read the EEG files and organize the recordings and their corresponding labels.
+
+During this stage, file-path validation and file-format compatibility were investigated.
+
+An additional challenge involved identifying auxiliary files with names beginning with `._`, which may be generated when files are transferred or extracted on different operating systems. These files needed to be distinguished from actual EEG recordings to prevent incorrect data loading.
+
+The data-loading stage was therefore important for ensuring that only valid EEG recordings entered the subsequent processing pipeline.
+
+## 6. EEG Signal Preprocessing
+
+After loading the EEG recordings, preprocessing was considered to prepare the signals for further analysis.
+
+The purpose of preprocessing is to reduce unwanted signal variations, improve data consistency, and provide a more suitable representation for feature extraction and neural network training.
+
+The MATLAB workflow included the preparation and organization of filtered EEG signals.
+
+Signal preprocessing is an essential stage because EEG recordings may contain noise, artifacts, and variations in signal amplitude.
+
+## 7. Feature Extraction and Signal Representation
+
+EEG signals contain complex information that can be investigated through different mathematical representations.
+
+The project explored several feature extraction approaches:
+
+### 7.1. Raw Signal Representation
+
+The original or preprocessed EEG signal can be used directly as the input to a deep learning model.
+
+This approach allows the neural network to learn relevant patterns directly from the signal samples.
+
+### 7.2. Fast Fourier Transform (FFT)
+
+FFT is used to transform a signal from the time domain into the frequency domain.
+
+Frequency-domain analysis helps reveal the distribution of signal energy across different frequencies and can provide useful information about brain activity.
+
+### 7.3. Short-Time Fourier Transform (STFT)
+
+STFT provides a time-frequency representation of a signal.
+
+Unlike conventional FFT, which analyzes the entire signal at once, STFT analyzes shorter overlapping segments. This makes it possible to investigate how frequency components change over time.
+
+### 7.4. Discrete Wavelet Transform (DWT)
+
+DWT is a powerful signal-processing technique for analyzing non-stationary signals such as EEG.
+
+It decomposes a signal into different frequency-related components at multiple scales, allowing the analysis of both localized and broader signal characteristics.
+
+These representations provide complementary perspectives on EEG activity and are useful for investigating patterns associated with epileptic seizures.
+
+## 8. Deep Learning Model Development
+
+A major part of the project involved investigating deep learning architectures for EEG classification.
+
+The main focus was on Convolutional Neural Networks (CNNs) and their ability to learn meaningful patterns from signal data.
+
+CNNs use convolutional filters to identify local patterns, followed by nonlinear activation functions and other layers that progressively extract more abstract information.
+
+The project also explored the role of different EEG representations as potential inputs to neural network models.
+
+The MATLAB implementation was organized into separate functions, including:
+
+- `loadEEG.m`: Loading and organizing EEG recordings.
+- `preprocessEEG.m`: Preparing EEG signals for analysis.
+- `extractFeatures.m`: Extracting signal representations and features.
+- `defineNetworks.m`: Defining neural network architectures.
+- `trainModel.m`: Training the classification models.
+- `main.m`: Coordinating the overall workflow.
+
+This modular structure made the project easier to maintain, test, and improve.
+
+## 9. Model Training and Classification
+
+After preparing the input signals and labels, the next stage involved training the neural networks.
+
+MATLAB's `trainNetwork` function was used as part of the training process.
+
+The training pipeline required matching each EEG observation with its corresponding class label.
+
+During implementation, a dimensional consistency issue was identified between the input data matrix and the label vector. This highlighted the importance of verifying the number and arrangement of observations before training.
+
+The training process was consequently examined to ensure that the input dimensions, label dimensions, and network input requirements were compatible.
+
+## 10. Experimental Results and Technical Challenges
+
+Several experimental runs were performed during the development process.
+
+In an earlier experiment, a classification accuracy of 92.6% was observed. However, this value requires confirmation through a clearly defined independent test set before it can be considered a reliable measure of generalization performance.
+
+In a subsequent experiment, the system processed 100 observations and achieved an observed accuracy of 72%.
+
+The confusion matrix for this experiment showed:
+
+- Class 0: 29 correctly classified observations out of 50.
+- Class 1: 43 correctly classified observations out of 50.
+- Total correctly classified observations: 72 out of 100.
+
+These results demonstrated that the model was able to learn some discriminative patterns, while also revealing opportunities for improvement.
+
+Several technical challenges were encountered:
+
+1. Dataset path and file-loading issues.
+2. Identification and exclusion of auxiliary files.
+3. Ensuring consistent numbers of EEG recordings and labels.
+4. Matching input dimensions to the requirements of CNN architectures.
+5. Investigating variations in training results between different experimental runs.
+6. Ensuring that performance evaluation is performed on independent data.
+
+Addressing these issues was an important part of the practical development and debugging process.
+
+## 11. Evaluation and Future Improvements
+
+For a more reliable and scientifically meaningful evaluation, the following improvements are recommended:
+
+- Verify that all intended EEG recordings are loaded correctly.
+- Check class distributions and label assignments.
+- Separate training, validation, and independent testing data.
+- Prevent data leakage between training and testing sets.
+- Consider subject-independent evaluation where appropriate.
+- Evaluate the model using sensitivity, specificity, precision, F1-score, and confusion matrices in addition to accuracy.
+- Investigate CNN, LSTM, and hybrid deep learning architectures.
+- Optimize network architecture and training parameters.
+- Compare the performance of raw, FFT, STFT, and DWT representations.
+
+These improvements could help produce a more robust and generalizable seizure detection model.
+
+## 12. Conclusion
+
+This project provided practical experience in developing a deep learning-based EEG classification pipeline using MATLAB.
+
+The work covered multiple important stages of biomedical signal processing and artificial intelligence, including dataset investigation, EEG loading, preprocessing, feature representation, neural network development, and model training.
+
+One of the most valuable aspects of the project was the integration of signal-processing techniques with deep learning methods to investigate the automatic detection of epileptic seizure activity.
+
+The implementation also involved solving practical programming and data-management challenges, particularly those related to file handling, observation dimensions, and label consistency.
+
+Overall, the project strengthened my understanding of EEG signal analysis, MATLAB programming, deep learning, and the challenges involved in developing reliable computer-aided diagnostic systems.
+
+It also provided a strong foundation for further research into intelligent and automated neurological signal analysis.
+
+## 13. Personal Contribution and Skills Developed
+
+Throughout this project, I actively worked on understanding the dataset, designing the processing workflow, implementing MATLAB functions, investigating signal representations, and developing the deep learning training pipeline.
+
+The project required analytical thinking, programming skills, debugging, and the ability to connect theoretical concepts with practical implementation.
+
+The key skills developed include:
+
+- Biomedical signal processing.
+- EEG data analysis.
+- MATLAB programming.
+- Digital signal processing.
+- FFT, STFT, and wavelet-based analysis.
+- Deep learning fundamentals.
+- CNN-based classification.
+- Data preparation and label management.
+- Neural network training and evaluation.
+- Technical debugging and problem-solving.
+- Scientific reporting and interpretation of experimental results.
+
+This experience has strengthened my ability to approach a complex engineering problem systematically, investigate technical difficulties, and develop a structured computational solution.
